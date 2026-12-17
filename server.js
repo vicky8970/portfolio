@@ -77,7 +77,7 @@ function isBlockedPath(relPath) {
     const normalized = relPath.replace(/\\/g, "/");
     const segments = normalized.split("/").filter(Boolean);
     if (segments.some(seg => seg.startsWith("."))) return true;
-    if (normalized === "/server.js" || normalized === "/_headers" || normalized.startsWith("/cloudflare-worker/")) {
+    if (normalized === "/server.js" || normalized === "/_headers" || normalized === "/contact-submissions.jsonl" || normalized.startsWith("/cloudflare-worker/")) {
         return true;
     }
     return false;
@@ -213,12 +213,72 @@ function handleStatic(req, res, urlPath) {
     fs.createReadStream(filePath).pipe(res);
 }
 
+async function handleContactSubmission(req, res) {
+    let body;
+    try {
+        body = await readJsonBody(req, 16384);
+    } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+    }
+
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+
+    if (!name || name.length < 2 || name.length > 60 || !/^[a-zA-Z][a-zA-Z\s.'-]{1,59}$/.test(name)) {
+        return sendJson(res, 400, { error: "Please enter a valid name (2–60 letters)." });
+    }
+    if (!email || email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return sendJson(res, 400, { error: "Please enter a valid email address." });
+    }
+    if (phone) {
+        const digits = phone.replace(/[\s()-]/g, "");
+        if (!/^\+?\d{10,15}$/.test(digits)) {
+            return sendJson(res, 400, { error: "Please enter a valid phone number (10–15 digits)." });
+        }
+    }
+    const wordCount = message ? message.split(/\s+/).filter(Boolean).length : 0;
+    if (!message || wordCount < 3) {
+        return sendJson(res, 400, { error: "Please enter a message with more than 2 words." });
+    }
+    if (message.length > 1000) {
+        return sendJson(res, 400, { error: "Message must not exceed 1000 characters." });
+    }
+
+    const entry = {
+        timestamp: new Date().toISOString(),
+        name,
+        email,
+        phone,
+        message
+    };
+
+    try {
+        fs.appendFileSync(path.join(ROOT_DIR, "contact-submissions.jsonl"), JSON.stringify(entry) + "\n", "utf8");
+    } catch {
+        return sendJson(res, 500, { error: "Failed to save your message. Please try again." });
+    }
+
+    return sendJson(res, 200, {
+        ok: true,
+        message: "Thank you for contacting Vicky Singh! We will get back to you soon."
+    });
+}
+
 const server = http.createServer(async (req, res) => {
     const reqUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
     const pathname = reqUrl.pathname;
 
     if (pathname === "/api/health" && req.method === "GET") {
         return sendJson(res, 200, { ok: true, groqConfigured: Boolean(GROQ_API_KEY) });
+    }
+
+    if (pathname === "/api/contact") {
+        if (req.method === "POST") {
+            return handleContactSubmission(req, res);
+        }
+        return sendJson(res, 405, { error: "Method Not Allowed" });
     }
 
     if (pathname === "/api/chat") {

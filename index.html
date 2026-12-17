@@ -79,7 +79,7 @@
   </script>
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=6">
+  <link rel="stylesheet" href="./assets/css/style.css?v=9">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
     integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
@@ -470,31 +470,46 @@
         <div class="image-box">
           <img draggable="false" src="./assets/images/contact1.png" alt="Contact Vicky Singh illustration" loading="lazy">
         </div>
-        <form id="contact-form">
+        <form id="contact-form" novalidate>
 
           <div class="form-group">
             <div class="field">
-              <input type="text" name="name" placeholder="Name" required>
+              <input type="text" name="name" placeholder="Name" maxlength="60" required>
               <i class='fas fa-user'></i>
             </div>
+            <small class="field-error" data-error-for="name"></small>
+
             <div class="field">
-              <input type="text" name="email" placeholder="Email" required>
+              <input type="email" name="email" placeholder="Email" maxlength="100" required>
               <i class='fas fa-envelope'></i>
             </div>
+            <small class="field-error" data-error-for="email"></small>
+
             <div class="field">
-              <input type="text" name="phone" placeholder="Phone">
+              <input type="tel" name="phone" placeholder="Phone (optional)" maxlength="20">
               <i class='fas fa-phone-alt'></i>
             </div>
+            <small class="field-error" data-error-for="phone"></small>
+
             <div class="message">
-              <textarea placeholder="Message" name="message" required></textarea>
+              <textarea placeholder="Message" name="message" maxlength="1000" required></textarea>
               <i class="fas fa-comment-dots"></i>
             </div>
+            <small class="field-error" data-error-for="message"></small>
           </div>
+          <div id="contact-status" class="contact-status" aria-live="polite"></div>
           <div class="button-area">
             <button type="submit">
               Submit <i class="fa fa-paper-plane"></i></button>
           </div>
         </form>
+
+        <div id="contact-thankyou-card" class="contact-thankyou-card" hidden aria-live="polite">
+          <div class="thankyou-icon"><i class="fas fa-check"></i></div>
+          <h3>Thank You!</h3>
+          <p>Thank you for contacting <strong>Vicky Singh</strong>! We have received your message and will get back to you soon.</p>
+          <button type="button" id="contact-reset-btn" class="thankyou-btn">Send Another Message</button>
+        </div>
       </div>
     </div>
   </section>
@@ -623,9 +638,9 @@
 
   <!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
 
-  <script src="./assets/js/chatbot-config.js?v=7"></script>
-  <script src="./assets/js/script.js?v=7"></script>
-  <script src="./assets/js/chatbot.js?v=8"></script>
+  <script src="./assets/js/chatbot-config.js?v=9"></script>
+  <script src="./assets/js/script.js?v=9"></script>
+  <script src="./assets/js/chatbot.js?v=9"></script>
 
 </body>
 

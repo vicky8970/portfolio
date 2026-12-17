@@ -1,5 +1,6 @@
 .env
 .env.*
+contact-submissions.jsonl
 node_modules/
 __pycache__/
 *.pyc

@@ -37,22 +37,165 @@ $(document).ready(function () {
         }, 500, 'linear')
     });
 
-    // <!-- emailjs to mail contact form data -->
-    $("#contact-form").submit(function (event) {
-        emailjs.init("user_TTDmetQLYgWCLzHTDgqxm");
+    // Contact form validation and submission (no browser alert popups)
+    const contactForm = document.getElementById("contact-form");
+    const thankYouCard = document.getElementById("contact-thankyou-card");
+    const resetContactBtn = document.getElementById("contact-reset-btn");
+    if (contactForm) {
+        const statusEl = document.getElementById("contact-status");
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
 
-        emailjs.sendForm('contact_service', 'template_contact', '#contact-form')
-            .then(function (response) {
-                console.log('SUCCESS!', response.status, response.text);
-                document.getElementById("contact-form").reset();
-                alert("Form Submitted Successfully");
-            }, function (error) {
-                console.log('FAILED...', error);
-                alert("Form Submission Failed! Try Again");
+        function setFieldError(fieldName, message) {
+            const inputEl = contactForm.elements[fieldName];
+            const errEl = contactForm.querySelector(`[data-error-for="${fieldName}"]`);
+            const wrapperEl = inputEl ? inputEl.closest(".field, .message") : null;
+            if (wrapperEl) wrapperEl.classList.toggle("invalid", Boolean(message));
+            if (errEl) {
+                errEl.textContent = message || "";
+                errEl.classList.toggle("visible", Boolean(message));
+            }
+        }
+
+        function setFormStatus(type, message) {
+            if (!statusEl) return;
+            statusEl.className = "contact-status" + (type ? ` ${type}` : "");
+            statusEl.textContent = message || "";
+        }
+
+        function validateContactField(fieldName) {
+            const inputEl = contactForm.elements[fieldName];
+            if (!inputEl) return true;
+            const val = inputEl.value.trim();
+
+            if (fieldName === "name") {
+                if (!val) {
+                    setFieldError("name", "Name is required.");
+                    return false;
+                }
+                if (val.length < 2 || val.length > 60 || !/^[a-zA-Z][a-zA-Z\s.'-]{1,59}$/.test(val)) {
+                    setFieldError("name", "Please enter a valid name (2–60 letters only).");
+                    return false;
+                }
+            } else if (fieldName === "email") {
+                if (!val) {
+                    setFieldError("email", "Email address is required.");
+                    return false;
+                }
+                if (val.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+                    setFieldError("email", "Please enter a valid email address (e.g., name@example.com).");
+                    return false;
+                }
+            } else if (fieldName === "phone") {
+                if (val) {
+                    const digits = val.replace(/[\s()-]/g, "");
+                    if (!/^\+?\d{10,15}$/.test(digits)) {
+                        setFieldError("phone", "Please enter a valid phone number (10–15 digits).");
+                        return false;
+                    }
+                }
+            } else if (fieldName === "message") {
+                if (!val) {
+                    setFieldError("message", "Message is required.");
+                    return false;
+                }
+                const wordCount = val.split(/\s+/).filter(Boolean).length;
+                if (wordCount < 3) {
+                    setFieldError("message", "Please enter a message with more than 2 words.");
+                    return false;
+                }
+                if (val.length > 1000) {
+                    setFieldError("message", "Message must not exceed 1000 characters.");
+                    return false;
+                }
+            }
+
+            setFieldError(fieldName, "");
+            return true;
+        }
+
+        ["name", "email", "phone", "message"].forEach(fieldName => {
+            const el = contactForm.elements[fieldName];
+            if (!el) return;
+            el.addEventListener("input", () => {
+                if (el.closest(".field, .message")?.classList.contains("invalid")) {
+                    validateContactField(fieldName);
+                }
+                if (statusEl && statusEl.classList.contains("error")) {
+                    setFormStatus("", "");
+                }
             });
-        event.preventDefault();
-    });
-    // <!-- emailjs to mail contact form data -->
+            el.addEventListener("blur", () => {
+                if (el.value.trim()) validateContactField(fieldName);
+            });
+        });
+
+        contactForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            setFormStatus("", "");
+
+            const fields = ["name", "email", "phone", "message"];
+            let firstInvalid = null;
+            for (const f of fields) {
+                if (!validateContactField(f) && !firstInvalid) {
+                    firstInvalid = contactForm.elements[f];
+                }
+            }
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+                setFormStatus("error", "Please fix the highlighted fields before submitting.");
+                return;
+            }
+
+            const payload = {
+                name: contactForm.elements.name.value.trim(),
+                email: contactForm.elements.email.value.trim(),
+                phone: contactForm.elements.phone.value.trim(),
+                message: contactForm.elements.message.value.trim()
+            };
+
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Sending... <i class="fa fa-spinner fa-spin"></i>';
+            }
+
+            try {
+                const res = await fetch("/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.error || "Unable to send your message right now.");
+                }
+                contactForm.reset();
+                fields.forEach(f => setFieldError(f, ""));
+                if (thankYouCard) {
+                    contactForm.hidden = true;
+                    thankYouCard.hidden = false;
+                } else {
+                    setFormStatus("success", data.message || "Thank you for contacting Vicky Singh! We will get back to you soon.");
+                }
+            } catch (err) {
+                setFormStatus("error", err.message || "Something went wrong. Please try again or call +91 8287149587.");
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
+        });
+
+        if (resetContactBtn && thankYouCard) {
+            resetContactBtn.addEventListener("click", () => {
+                thankYouCard.hidden = true;
+                contactForm.hidden = false;
+                setFormStatus("", "");
+            });
+        }
+    }
 
 });
 
