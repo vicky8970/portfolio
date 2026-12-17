@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vicky Singh | Full Stack Developer — React, Next.js, Node.js &amp; Cloudflare</title>
+  <meta name="description"
+    content="Portfolio of Vicky Singh, Full Stack Developer in Delhi, India with 1+ year of experience building real-time web apps using React.js, Next.js, Node.js, Cloudflare Workers, AI, and RAG." />
+  <meta name="keywords"
+    content="Vicky Singh, Full Stack Developer, React.js Developer, Next.js, Node.js, Cloudflare Workers, AI, RAG, Portfolio Website, Web Developer Delhi" />
+  <meta name="author" content="Vicky Singh" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#2506ad" />
+  <link rel="canonical" href="https://vickysingh.dev/" />
+  <link rel="manifest" href="./site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vicky Singh Portfolio" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://vickysingh.dev/" />
+  <meta property="og:title" content="Vicky Singh | Full Stack Developer Portfolio" />
+  <meta property="og:description"
+    content="Full Stack Developer specializing in React.js, Next.js, Node.js, Cloudflare Workers, CI/CD, AI automation, and RAG platforms." />
+  <meta property="og:image" content="./assets/images/vicky-avatar.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vicky Singh | Full Stack Developer Portfolio" />
+  <meta name="twitter:description"
+    content="Building production-grade real-time web applications with React.js, Next.js, Node.js, Cloudflare Workers, and AI." />
+  <meta name="twitter:image" content="./assets/images/vicky-avatar.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Vicky Singh",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://vickysingh.dev/",
+        "image": "./assets/images/vicky-avatar.png",
+        "email": "mailto:vicky04804@gmail.com",
+        "telephone": "+91-8287149587",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Delhi",
+          "postalCode": "110044",
+          "addressCountry": "IN"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Navoto Pvt. Ltd."
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Don Bosco Institute of Technology (IPU)"
+        },
+        "knowsAbout": ["React.js", "Next.js", "Node.js", "Cloudflare Workers", "TailwindCSS", "Python", "MySQL", "PostgreSQL", "AWS", "AI", "RAG", "CI/CD"],
+        "sameAs": [
+          "https://www.linkedin.com/in/vicky-singh-5a59b1264/",
+          "https://github.com/vicky004488",
+          "https://twitter.com/vicky_Singh",
+          "https://dev.to/vickySingh",
+          "https://www.instagram.com/itz_vicky004/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Vicky Singh Portfolio",
+        "url": "https://vickysingh.dev/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./assets/css/style.css?v=6">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Favicon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <link id='favicon' rel="shortcut icon" href="vicky.png" type="image/x-png">
+</head>
+
+<body oncontextmenu="return false">
+
+  <!-- pre loader -->
+  <!-- <div class="loader-container">
+  <img draggable="false" src="./assets/images/preloader.gif" alt="">
+</div> -->
+
+  <!-- navbar starts -->
+  <header>
+    <a href="/" class="logo"><i class="ri-vuejs-line"></i> विक्की</a>
+
+    <div id="menu" class="fas fa-bars"></div>
+    <nav class="navbar">
+      <ul>
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- navbar ends -->
+
+
+
+  <!-- hero section starts -->
+  <section class="home" id="home">
+    <div id="particles-js"></div>
+
+    <div class="content">
+      <h2>Hi There,<br /> I'm vicky <span>Singh</span></h2>
+      <p>i am into <span class="typing-text"></span></p>
+      <a href="#about" class="btn"><span>About Me</span>
+        <i class="fas fa-arrow-circle-down"></i>
+      </a>
+      <div class="socials">
+        <ul class="social-icons">
+          <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/vicky-singh-5a59b1264/"
+              target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a></li>
+          <li><a class="github" aria-label="GitHub" href="https://github.com/vicky004488" target="_blank"
+              rel="noopener noreferrer"><i class="fab fa-github"></i></a></li>
+          <li><a class="twitter" aria-label="Twitter" href="https://twitter.com/vicky_Singh" target="_blank"
+              rel="noopener noreferrer"><i class="fab fa-twitter"></i></a></li>
+          <li><a class="telegram" aria-label="Telegram" href="#" target="_blank" rel="noopener noreferrer"><i
+                class="fab fa-telegram-plane"></i></a></li>
+          <li><a class="facebook" aria-label="Dev.to" href="https://dev.to/vickySingh" target="_blank"
+              rel="noopener noreferrer"><i class="fab fa-facebook"></i></a></li>
+          <li><a class="instagram" aria-label="Instagram" href="https://www.instagram.com/itz_vicky004/" target="_blank"
+              rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="image">
+      <!-- <img draggable="false" class="tilt" src="./assets/images/f.jpg" alt=""> -->
+      <img draggable="false" src="./assets/images/vicky-avatar.png" alt="Vicky Singh">
+    </div>
+  </section>
+  <!-- hero section ends -->
+
+
+  <!-- about section starts -->
+  <section class="about" id="about">
+    <h2 class="heading"><i class="fas fa-user-alt"></i> About <span>Me</span></h2>
+
+    <div class="row">
+
+      <div class="image">
+        <img draggable="false" src="./assets/images/vicky-front.jpg" alt="Vicky Singh">
+      </div>
+      <div class="content">
+        <h3>I'm Vicky Singh</h3>
+        <span class="tag">Full Stack Developer</span>
+
+        <p>Building and shipping real-time, production-grade web applications with 1+ year of experience in React.js,
+          Next.js, Node.js, and Cloudflare Workers. Skilled in CI/CD pipelines, AI-driven workflows (Cursor AI,
+          Antigravity AI), and delivering scalable dashboards and client-facing enterprise platforms.</p>
+
+        <div class="box-container">
+          <div class="box">
+            <p><span> phone : </span> +91 8287149587</p>
+            <p><span> email : </span> vicky04804@gmail.com</p>
+          </div>
+          <div class="box">
+            <p><span> experience : </span> 1+ Year</p>
+            <p><span> place : </span> Delhi, India - 110044</p>
+          </div>
+        </div>
+
+        <div class="resumebtn">
+          <!-- <a href="https://resume004.netlify.app/" target="_blank" class="btn"><span>Resume</span> -->
+          <a href="https://plum-merilyn-70.tiiny.site" target="_blank" rel="noopener noreferrer" class="btn"><span>Resume</span>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- about section ends -->
+
+  <!-- skills section starts -->
+  <section class="skills" id="skills">
+
+    <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
+
+    <div class="container">
+      <div class="row" id="skillsContainer">
+
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/adobe-xd.png" />
+            <span>AdobeXD</span>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="info">
+            <img
+              src="https://img.icons8.com/external-tal-revivo-color-tal-revivo/48/000000/external-react-a-javascript-library-for-building-user-interfaces-logo-color-tal-revivo.png" />
+            <span>ReactJS</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/nodejs.png" />
+            <span>NodeJS</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/fluency/48/000000/android-os.png" />
+            <span>Android</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/tailwindcss.png" />
+            <span>TailwindCSS</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/bootstrap.png" />
+            <span>Bootstrap</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/html-5--v1.png" />
+            <span>HTML5</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/css3.png" />
+            <span>CSS3</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/javascript--v1.png" />
+            <span>JavaScript</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/offices/48/000000/php-logo.png" />
+            <span>PHP</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/python--v1.png" />
+            <span>Python</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/mysql-logo.png" />
+            <span>MySQL</span>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/amazon-web-services.png" />
+            <span>AWS</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/color/48/000000/cloudflare.png" />
+            <span>Cloudflare</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img
+              src="https://img.icons8.com/external-tal-revivo-shadow-tal-revivo/48/000000/external-netlify-a-cloud-computing-company-that-offers-hosting-and-serverless-backend-services-for-static-websites-logo-shadow-tal-revivo.png" />
+            <span>Netlify</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/glyph-neue/48/ffffff/github.png" />
+            <span>GitHub</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/fluency/48/artificial-intelligence.png" />
+            <span>AI</span>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="info">
+            <img src="https://img.icons8.com/fluency/48/mind-map.png" />
+            <span>RAG</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- skills section ends -->
+
+
+  <!-- education section starts -->
+  <section class="education" id="education">
+
+    <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
+
+    <p class="qoute">Education is not the learning of facts, but the training of the mind to think.</p>
+
+    <div class="box-container">
+
+      <div class="box">
+        <div class="image">
+          <img draggable="false" src="collage.jpeg" alt="Don Bosco Institute of Technology campus" loading="lazy">
+        </div>
+        <div class="content">
+          <h3>Bachelor of Computer Application</h3>
+          <p>Don bosco institute of technology | IPU</p>
+          <h4>2022-2025 | Completed</h4>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="image">
+          <img draggable="false" src="school.jpeg" alt="Govt. Boys Sr. Sec. School No.2 campus" loading="lazy">
+        </div>
+        <div class="content">
+          <h3>HSC Commerce | Informatic Practices</h3>
+          <p>Govt. Boys Sr. Sec. School No.2 | CBSE</p>
+          <h4>2020-2022 | Completed</h4>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- education section ends -->
+
+
+  <!-- work project section starts -->
+  <section class="work" id="work">
+
+    <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
+
+    <div class="box-container"></div>
+
+    <div class="viewall">
+      <button type="button" id="view-more-btn" class="btn"><span>View All</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+
+  </section>
+  <!-- work project section ends -->
+
+  <!-- experience section starts -->
+  <section class="experience" id="experience">
+
+    <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
+
+    <div class="timeline">
+
+      <div class="container right">
+        <div class="content">
+          <div class="tag">
+            <h2>Navoto Pvt. Ltd.</h2>
+          </div>
+          <div class="desc">
+            <h3>Full Stack Developer</h3>
+            <p>Aug 2025 - Present</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container left">
+        <div class="content">
+          <div class="tag">
+            <h2>Ananta Business Services</h2>
+          </div>
+          <div class="desc">
+            <h3>Web Developer Intern</h3>
+            <p>Sep 2024 - Mar 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container right">
+        <div class="content">
+          <div class="tag">
+            <h2>Self Employed</h2>
+          </div>
+          <div class="desc">
+            <h3>Frontend Developer</h3>
+            <p>Feb 2023 - Aug 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container left">
+        <div class="content">
+          <div class="tag">
+            <h2>bharat intern</h2>
+          </div>
+          <div class="desc">
+            <h3>Web Development & SEO | Internship</h3>
+            <p>March 2024 - April 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container right">
+        <div class="content">
+          <div class="tag">
+            <h2>The Spark Foundation</h2>
+          </div>
+          <div class="desc">
+            <h3>Website Developer | Internship</h3>
+            <p>Dec 2023 - Jan 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container left">
+        <div class="content">
+          <div class="tag">
+            <h2>CodSoft prog</h2>
+          </div>
+          <div class="desc">
+            <h3>Mobile Application Developer | Internship</h3>
+            <p>April 2023 - May 2023</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="morebtn">
+      <a href="#" class="btn"><span>View All</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </section>
+  <!-- experience section ends -->
+
+  <!-- contact section starts -->
+  <section class="contact" id="contact">
+
+    <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
+
+    <div class="container">
+      <div class="content">
+        <div class="image-box">
+          <img draggable="false" src="./assets/images/contact1.png" alt="Contact Vicky Singh illustration" loading="lazy">
+        </div>
+        <form id="contact-form">
+
+          <div class="form-group">
+            <div class="field">
+              <input type="text" name="name" placeholder="Name" required>
+              <i class='fas fa-user'></i>
+            </div>
+            <div class="field">
+              <input type="text" name="email" placeholder="Email" required>
+              <i class='fas fa-envelope'></i>
+            </div>
+            <div class="field">
+              <input type="text" name="phone" placeholder="Phone">
+              <i class='fas fa-phone-alt'></i>
+            </div>
+            <div class="message">
+              <textarea placeholder="Message" name="message" required></textarea>
+              <i class="fas fa-comment-dots"></i>
+            </div>
+          </div>
+          <div class="button-area">
+            <button type="submit">
+              Submit <i class="fa fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- contact section ends -->
+
+
+  <!-- footer section starts -->
+  <section class="footer">
+
+    <div class="box-container">
+
+      <div class="box">
+        <h3>Vicky's <span>Portfolio</span></h3>
+        <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br /> <br /> Keep Rising
+          🚀. Connect with me over live chat!</p>
+      </div>
+
+      <div class="box">
+        <h3>quick links</h3>
+        <a href="#home"><i class="fas fa-chevron-circle-right"></i> home</a>
+        <a href="#about"><i class="fas fa-chevron-circle-right"></i> about</a>
+        <a href="#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
+        <a href="#education"><i class="fas fa-chevron-circle-right"></i> education</a>
+        <a href="#work"><i class="fas fa-chevron-circle-right"></i> work</a>
+        <a href="#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>
+      </div>
+
+      <div class="box">
+        <h3>contact info</h3>
+        <p> <i class="fas fa-phone"></i>+91 8287149587</p>
+        <p> <i class="fas fa-envelope"></i>vicky04804@gmail.com</p>
+        <p> <i class="fas fa-map-marked-alt"></i>Delhi, India-110044</p>
+        <div class="share">
+
+          <a href="https://www.linkedin.com/in/vicky-singh-5a59b1264/" class="fab fa-linkedin" aria-label="LinkedIn"
+            target="_blank" rel="noopener noreferrer"></a>
+          <a href="https://github.com/vicky004488" class="fab fa-github" aria-label="GitHub" target="_blank"
+            rel="noopener noreferrer"></a>
+          <a href="mailto:vicky04804@gmail.com" class="fas fa-envelope" aria-label="Mail" target="_blank"
+            rel="noopener noreferrer"></a>
+          <a href="https://twitter.com/vicky_Singh" class="fab fa-twitter" aria-label="Twitter" target="_blank"
+            rel="noopener noreferrer"></a>
+          <a href="#" class="fab fa-telegram-plane" aria-label="Telegram" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a
+        href="https://www.linkedin.com/in/vicky-singh-5a59b1264/"> vicky singh</a></h1>
+
+  </section>
+  <!-- footer section ends -->
+
+
+  <!-- scroll top btn -->
+  <a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
+  <!-- scroll back to top -->
+
+  <!-- code access modal -->
+  <div id="code-access-modal" class="code-modal-backdrop" aria-hidden="true">
+    <div class="code-modal" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+      <button type="button" id="code-modal-close" class="code-modal-close" aria-label="Close">&times;</button>
+      <h3 id="code-modal-title">Code Access</h3>
+      <p id="code-modal-project" class="code-modal-project"></p>
+      <p class="code-modal-msg">To access code, please contact <strong>Vicky Singh</strong></p>
+      <a href="tel:+918287149587" class="code-modal-phone"><i class="fas fa-phone-alt"></i> 8287149587</a>
+    </div>
+  </div>
+
+  <!-- portfolio chatbot widget -->
+  <div id="portfolio-chatbot" class="chatbot-wrapper">
+    <div id="chatbot-window" class="chatbot-window" aria-hidden="true">
+      <div class="chatbot-header">
+        <div class="chatbot-header-info">
+          <img src="./assets/images/vicky-avatar.png" alt="Vicky Singh" class="chatbot-avatar">
+          <div>
+            <h4>Vicky's AI Assistant</h4>
+            <span class="chatbot-status"><span class="dot"></span> <span id="chatbot-mode-label">Online</span></span>
+          </div>
+        </div>
+        <button type="button" id="chatbot-close" class="chatbot-close" aria-label="Close chat">&times;</button>
+      </div>
+
+      <div id="chatbot-messages" class="chatbot-messages"></div>
+
+      <form id="chatbot-form" class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Ask about Vicky, projects, skills..." autocomplete="off" required>
+        <button type="submit" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <button type="button" id="chatbot-toggle" class="chatbot-toggle" aria-label="Open AI chat">
+      <svg class="chatbot-icon-bubble" viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="#28004d" d="M32 10C18.7 10 8 19.6 8 31.4c0 5.3 2.2 10.2 5.9 14l-3.1 8.8c-.4 1.1.7 2.1 1.7 1.6l9.6-4.5c3.1 1 6.4 1.5 9.9 1.5 13.3 0 24-9.6 24-21.4S45.3 10 32 10z"/>
+        <path fill="#ffbf00" d="M23.5 34.5c2.2 3.2 5.3 4.8 8.5 4.8s6.3-1.6 8.5-4.8h-17z"/>
+      </svg>
+      <span class="chatbot-icon-close">&times;</span>
+    </button>
+  </div>
+
+
+  <!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
+  <!-- jquery cdn -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+    integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- typed.js cdn -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js"
+    integrity="sha512-1KbKusm/hAtkX5FScVR5G36wodIMnVd/aP04af06iyQTkD17szAMGNmxfNH+tEuFp3Og/P5G32L1qEC47CZbUQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- particle.js links    Science madness-->
+  <script src="./assets/js/particles.min.js"></script>
+  <script src="./assets/js/app.js"></script>
+
+  <!-- vanilla tilt.js links -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"
+    integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- scroll reveal anim -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
+
+  <script src="./assets/js/chatbot-config.js?v=7"></script>
+  <script src="./assets/js/script.js?v=7"></script>
+  <script src="./assets/js/chatbot.js?v=8"></script>
+
+</body>
+
+</html>

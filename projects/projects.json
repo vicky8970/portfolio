@@ -1,0 +1,125 @@
+[ 
+  {
+    "name": "MRDX Regulatory",
+    "desc": "Regulatory consulting portal for CDSCO and BIS registrations in India, featuring compliance workflows, milestone tracking, and consultation booking.",
+    "image": "megregx",
+    "category": "mern",
+    "links": {
+      "view": "https://mrdxregulatory.com/",
+      "code": ""
+    }
+  },
+  {
+    "name": "Travel Agency Portal",
+    "desc": "Full-featured travel agency and trip booking web app for searching flights, hotels, cars, and cruises with customizable itinerary planning.",
+    "image": "trip",
+    "category": "mern",
+    "links": {
+      "view": "https://trip.hebrewtourguidetokyo.com/login",
+      "code": ""
+    }
+  },
+  {
+    "name": "MimshakUp EdTech",
+    "desc": "Bilingual creative EdTech teacher workspace to manage a units library, build interactive lessons from templates, and create custom learning tasks.",
+    "image": "mimshakup",
+    "category": "mern",
+    "links": {
+      "view": "https://opatur.co.il/",
+      "code": ""
+    }
+  },
+  {
+    "name": "LeadScraper Dashboard",
+    "desc": "Real-time B2B lead intelligence dashboard with automated company discovery, email and phone extraction, live activity stream, and CSV export.",
+    "image": "leadscrpper",
+    "category": "mern",
+    "links": {
+      "view": "https://lead-scraper-dashboard.pages.dev/",
+      "code": ""
+    }
+  },
+  {
+    "name": "ExtraCast Platform",
+    "desc": "AI-powered casting platform connecting background actors and extras with verified film, TV, and commercial productions.",
+    "image": "extracast",
+    "category": "mern",
+    "links": {
+      "view": "https://extracast-platform.pages.dev/",
+      "code": ""
+    }
+  },
+  {
+    "name": "Navoto Prompt Bank",
+    "desc": "Team AI prompt library and analytics platform to discover, organize, rate, and share developer prompts with AI suggestions.",
+    "image": "promptbank",
+    "category": "mern",
+    "links": {
+      "view": "https://navoprompt-platform.pages.dev/",
+      "code": ""
+    }
+  },
+  {
+    "name": "Dhanvantri DHMS",
+    "desc": "Crafting the Perfect Instagram Clone with HTML, CSS, and JavaScript!",
+    "image": "dhanvantri",
+    "category": "mern",
+    "links": {
+      "view": "https://youtu.be/1F_0SJi2Idg?si=oN59HdfeNLwUiTX9/",
+      "code": "https://github.com/vicky004488/Instagram-Clone"
+    }
+  },
+
+  {
+    "name": "Tic-Tac-Toe-game",
+    "desc": " Dive into this interactive Tic Tac Toe game powered by JavaScript!",
+    "image": "Tic-game",
+    "category": "mern",
+    "links": {
+      "view": "https://vicky004488.github.io/Tic-Tac-Toe-game/",
+      "code": "https://github.com/vicky004488/Tic-Tac-Toe-game"
+    }
+  },
+  {
+    "name": "Job Portal",
+    "desc": "A sleek web app built with User-friendly design and interactive features for seamless job matching! ",
+    "image": "jobportal",
+    "category": "mern",
+    "links": {
+      "view": "https://vicky-job-portal.netlify.app/",
+      "code": "https://github.com/vicky004488/Job-Portal"
+    }
+  },
+  {
+    "name": "Portfolio",
+    "desc": "Reimagining e-commerce with a sleek Amazon clone, crafted using HTML, CSS, and JavaScript for a seamless shopping experience!",
+    "image": "port",
+    "category": "mern",
+    "links": {
+      "view": "https://vicky004488.github.io/CODSOFT/",
+      "code": "https://github.com/vicky004488/CODSOFT"
+    }
+  },
+  {
+    "name": "Flipkart PHP",
+    "desc": "Full-Stack Flipkart Clone Using LAMP Stack. With all major features and OTP authentication and Cashfree payment gateway.",
+    "image": "flipkartphp",
+    "category": "lamp",
+    "links": {
+      "view": "https://flipkartweb-mern.vercel.app/login",
+      "code": "https://github.com/vicky004488/Flipcart-clone"
+    }
+  },
+
+  {
+    "name": "Amazon Clone",
+    "desc": "Reimagining e-commerce with a sleek Amazon clone, crafted using HTML, CSS, and JavaScript for a seamless shopping experience!",
+    "image": "amazon",
+    "category": "mern",
+    "links": {
+      "view": "https://vicky004488.github.io/Amazon-Clone/",
+      "code": "https://github.com/vicky004488/Amazon-Clone"
+    }
+  }
+
+]
