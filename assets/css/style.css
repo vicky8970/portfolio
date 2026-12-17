@@ -230,11 +230,24 @@ header .navbar ul li a:hover {
 }
 
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.home .content h1,
 .home .content h2 {
   font-size: 5rem;
   font-weight: 800;
   color: #002057;
 }
+.home .content h1 span,
 .home .content h2 span {
   font-size: 5rem;
   font-weight: 800;

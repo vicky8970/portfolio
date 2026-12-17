@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://vickysingh.dev/sitemap.xml
+Sitemap: https://vicky-portfolioo.netlify.app/sitemap.xml
